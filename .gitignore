@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+raw_data/*.bz2
+raw_data/*.txt

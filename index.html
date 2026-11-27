@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MikroErken — Bağırsak Metagenomi ile Erken Hastalık Risk Atlası</title>
+  <meta name="description" content="Gerçek insan bağırsak shotgun metagenomları (CLR tür bolluğu + 288.347 NCBI RefSeq bakteriyel suş marker geni) üzerinde sıfır sızıntılı makine öğrenmesi ile erken evre hastalık riski analizi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Header -->
+  <header class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" stroke="#7ED0A3" stroke-width="2" />
+        <circle cx="16" cy="16" r="6" stroke="#D4E7DA" stroke-width="1.6" stroke-dasharray="3 2" />
+        <circle cx="16" cy="16" r="2.5" fill="#7ED0A3" />
+      </svg>
+      <span style="font-family:var(--font-serif);font-size:18px;font-weight:600;">MikroErken</span>
+    </div>
+    <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" data-i18n="mobile_menu">Menü</button>
+  </header>
+
+  <div class="app-shell">
+    <!-- Fixed Left Dark-Botanical Sidebar Rail -->
+    <aside id="sidebarRail" class="sidebar-rail" aria-label="Ana Navigasyon">
+      <div class="brand-block">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="12" stroke="#7ED0A3" stroke-width="2" />
+            <path d="M16 4V10M16 22V28M4 16H10M22 16H28" stroke="#7ED0A3" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="16" cy="16" r="4.2" fill="#7ED0A3" />
+            <circle cx="24" cy="9" r="2" fill="#F2D3A2" />
+            <circle cx="8" cy="23" r="2" fill="#E07A5F" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">MikroErken</div>
+          <div class="brand-sub" data-i18n="brand_sub">Bağırsak Metagenomi Erken Risk Atlası</div>
+        </div>
+      </div>
+
+      <div class="rail-section-label" data-i18n="nav_section">Çalışma Modülleri</div>
+      <nav class="rail-nav" id="railNav">
+        <button class="nav-item active" data-view="overview" type="button">
+          <span class="nav-num">1</span>
+          <span class="nav-text" data-i18n="nav_overview">Kohort Atlası &amp; Erken Evre</span>
+        </button>
+        <button class="nav-item" data-view="predictor" type="button">
+          <span class="nav-num">2</span>
+          <span class="nav-text" data-i18n="nav_predictor">Canlı Risk Laboratuvarı</span>
+        </button>
+        <button class="nav-item" data-view="genetics" type="button">
+          <span class="nav-num">3</span>
+          <span class="nav-text" data-i18n="nav_genetics">Bakteriyel Genetik İmzalar</span>
+        </button>
+        <button class="nav-item" data-view="validation" type="button">
+          <span class="nav-num">4</span>
+          <span class="nav-text" data-i18n="nav_validation">Doğrulama &amp; Karıştırıcılar</span>
+        </button>
+        <button class="nav-item" data-view="pipeline" type="button">
+          <span class="nav-num">5</span>
+          <span class="nav-text" data-i18n="nav_pipeline">Yöntem, Kaynaklar &amp; İndir</span>
+        </button>
+      </nav>
+
+      <!-- Real Dataset Compact Ledger -->
+      <div class="rail-dataset-card">
+        <div style="font-weight:600;color:#E9ECEA;margin-bottom:6px;" data-i18n="rail_dataset_title">Gerçek Veri Özeti (MetAML)</div>
+        <div class="stat-row"><span data-i18n="rail_stat_subjects">Tekil Birey</span><strong id="railStatSubjects">—</strong></div>
+        <div class="stat-row"><span data-i18n="rail_stat_species">MetaPhlAn Türü</span><strong>826</strong></div>
+        <div class="stat-row"><span data-i18n="rail_stat_genes">RefSeq Marker Gen</span><strong>288,347</strong></div>
+        <div class="stat-row"><span data-i18n="rail_stat_pmids">Doğrulanmış PMID</span><strong>16</strong></div>
+      </div>
+
+      <!-- Footer: TR/EN + Disclaimer + GitHub -->
+      <div class="rail-footer">
+        <div class="lang-toggle" role="group" aria-label="Language switch">
+          <button id="btnLangTr" class="lang-btn active" type="button">TR</button>
+          <button id="btnLangEn" class="lang-btn" type="button">EN</button>
+        </div>
+        <div class="rail-disclaimer" data-i18n="rail_disclaimer">
+          Araştırma &amp; eğitim amaçlıdır. Klinik tanı veya tedavi aracı değildir.
+        </div>
+        <div class="rail-links">
+          <a href="https://github.com/sefayilmaz-bio/mikroerken" target="_blank" rel="noopener">GitHub Repo ↗</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/27400279/" target="_blank" rel="noopener">MetAML PMID ↗</a>
+        </div>
+        <div style="font-size:10.5px;color:var(--rail-muted);text-align:center;opacity:0.85;">
+          © 2026 Sefa Yılmaz · All Rights Reserved
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Warm-Linen Multi-View Viewport -->
+    <main class="main-viewport">
+
+      <!-- ===================================================================
+           VIEW 1: COHORT ATLAS & EARLY-STAGE PROGRESSION
+           =================================================================== -->
+      <section id="view-overview" class="view-panel active">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" data-i18n="ov_eyebrow">Gerçek İnsan Dışkı Metagenomları · Sıfır Sızıntılı İç İçe CV</div>
+            <h1 class="page-title" data-i18n="ov_title">Henüz Belirginleşmemiş Hastalık Risklerinin Bakteriyel Genetik İmzaları</h1>
+            <p class="page-lead" data-i18n="ov_lead"></p>
+          </div>
+          <button id="ctaGoLab" class="btn btn-primary" type="button">Canlı Laboratuvara Geç →</button>
+        </div>
+
+        <div class="honesty-banner">
+          <div style="font-size:18px;line-height:1;">⚖️</div>
+          <div>
+            <strong data-i18n="ov_honesty_title">Şeffaf Bilimsel Çerçeve:</strong>
+            <span data-i18n="ov_honesty_body"></span>
+          </div>
+        </div>
+
+        <!-- 4 Real Disease Cohort Summary Cards -->
+        <div id="overviewDiseaseGrid" class="grid-4" style="margin-bottom:22px;"></div>
+
+        <!-- Early-Stage & Pre-Clinical Progression Distribution Canvas -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" data-i18n="ov_prog_title">Erken Evre &amp; Pre-Klinik İlerleme Dağılımı</h2>
+              <p class="card-sub" data-i18n="ov_prog_sub"></p>
+            </div>
+            <div class="pill-tabs" id="overviewStageTabs">
+              <button class="pill-tab active" data-disease="CRC" type="button">CRC + Adenom</button>
+              <button class="pill-tab" data-disease="T2D" type="button">T2D + Pre-Diyabet</button>
+              <button class="pill-tab" data-disease="Cirrhosis" type="button">Siroz + CTP A</button>
+              <button class="pill-tab" data-disease="IBD" type="button">IBD (İspanya)</button>
+            </div>
+          </div>
+
+          <div class="canvas-stage stage-tall">
+            <canvas id="canvasEarly"></canvas>
+            <div id="tooltipEarly" class="canvas-tooltip"></div>
+          </div>
+
+          <div id="overviewHighlightStrip" style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 2: LIVE METAGENOME RISK LABORATORY
+           =================================================================== -->
+      <section id="view-predictor" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" data-i18n="lab_eyebrow">Tarayıcıda Çalışan Gerçek Python-Eğitimli L2 Lojistik Regresyon</div>
+            <h1 class="page-title" data-i18n="lab_title">Canlı Metagenom Risk Laboratuvarı</h1>
+            <p class="page-lead" data-i18n="lab_lead"></p>
+          </div>
+        </div>
+
+        <div class="stack-20">
+          <!-- Sample Picker + Upload + Blind Mode -->
+          <div class="card">
+            <div class="lab-toolbar">
+              <div>
+                <label class="field-label" for="sampleSelect" data-i18n="lab_select_sample">Gerçek Kohort Örneği Seçin</label>
+                <select id="sampleSelect" class="form-select"></select>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <label class="btn" for="fileUpload" style="cursor:pointer;">
+                  <span>↑</span>
+                  <span data-i18n="lab_upload_btn">MetaPhlAn TSV/CSV Yükle</span>
+                </label>
+                <input id="fileUpload" type="file" accept=".tsv,.csv,.txt" style="display:none;" />
+                <button id="btnBlindToggle" class="btn" type="button" data-i18n="lab_blind_btn_hide">Gerçek Tanıyı Gizle</button>
+                <button id="btnResetWhatIf" class="btn" type="button" data-i18n="lab_reset_whatif">Sıfırla</button>
+              </div>
+            </div>
+
+            <div id="sampleMetaBanner" class="blind-box"></div>
+            <div id="uploadStatusMsg" style="margin-top:8px;font-size:12.5px;color:var(--forest);display:none;"></div>
+          </div>
+
+          <!-- 4 Live Simultaneous Multi-Disease Risk Gauges -->
+          <div id="riskGaugeGrid" class="gauge-grid"></div>
+          <div style="font-size:12px;color:var(--ink-muted);margin-top:-10px;padding:0 4px;" data-i18n="lab_cross_note">
+            Bilimsel Not: Her model kendi ülke/kohort vaka–kontrol grubunda eğitilmiştir (CRC: Fransa, T2D/Siroz: Çin, IBD: İspanya). Ortak bağırsak disbiyozu (ör. bütirat kaybı veya oral bakteri artışı) ve coğrafi kohort farkı nedeniyle tek bir örnek birden fazla modelde yüksek skor üretebilir; bu skorlar hastalık-özgül tanı koymaz.
+          </div>
+
+          <!-- Waterfall Attribution + What-If Interactive Sliders -->
+          <div class="lab-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="lab_waterfall_title">Bakteri Bazlı Log-Odds Risk Katkısı</h2>
+                  <p class="card-sub" data-i18n="lab_waterfall_sub"></p>
+                </div>
+                <span id="waterfallActiveTag" class="tag tag-forest">CRC</span>
+              </div>
+              <div class="canvas-stage stage-tall">
+                <canvas id="canvasWaterfall"></canvas>
+                <div id="tooltipWaterfall" class="canvas-tooltip"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="lab_whatif_title">İnteraktif 'Ya Şöyle Olsaydı?' Simülatörü</h2>
+                  <p class="card-sub" data-i18n="lab_whatif_sub"></p>
+                </div>
+              </div>
+              <div id="whatIfSliderList" class="whatif-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 3: BACTERIAL GENETIC SIGNATURES & REFSEQ MARKER GENES
+           =================================================================== -->
+      <section id="view-genetics" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" data-i18n="gen_eyebrow">Fonksiyonel Bakteriyel Operonlar &amp; 288.347 NCBI RefSeq Geni</div>
+            <h1 class="page-title" data-i18n="gen_title">Bakteriyel Genetik İmzalar ve Suş Marker Genleri</h1>
+            <p class="page-lead" data-i18n="gen_lead"></p>
+          </div>
+        </div>
+
+        <div class="stack-20">
+          <div class="genetics-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="gen_net_title">Operon ↔ Hastalık Mekanistik Ağı</h2>
+                  <p class="card-sub" data-i18n="gen_net_sub"></p>
+                </div>
+              </div>
+              <div class="canvas-stage stage-network">
+                <canvas id="canvasNetwork"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title" data-i18n="gen_inspector_title">Operon Detay Kartı</h2>
+              </div>
+              <div id="operonInspector" class="operon-inspector"></div>
+            </div>
+          </div>
+
+          <!-- Top Real NCBI RefSeq Marker Genes Table -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="gen_table_title">Gerçek NCBI RefSeq Bakteriyel Suş Marker Genleri (Track B)</h2>
+                <p class="card-sub" data-i18n="gen_table_sub"></p>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <select id="markerCohortFilter" class="form-select" style="width:170px;"></select>
+                <input id="markerSearchInput" class="form-input" style="width:230px;" type="text" placeholder="Gen ID (gi|... / NC_...) ara..." />
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kohort</th>
+                    <th>NCBI RefSeq Marker Gen ID</th>
+                    <th>Yön</th>
+                    <th>Vaka Prevalansı</th>
+                    <th>Kontrol Prevalansı</th>
+                    <th>Δ Fark</th>
+                    <th>Z-Skor</th>
+                  </tr>
+                </thead>
+                <tbody id="markerGeneTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 4: VALIDATION, CALIBRATION & CONFOUNDER AUDITS
+           =================================================================== -->
+      <section id="view-validation" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" data-i18n="val_eyebrow">İç İçe Çapraz Doğrulama, Kalibrasyon &amp; Bilimsel Denetim</div>
+            <h1 class="page-title" data-i18n="val_title">Model Doğrulama, Ülkeler Arası Transfer ve Karıştırıcı Denetimi</h1>
+            <p class="page-lead" data-i18n="val_lead"></p>
+          </div>
+        </div>
+
+        <div class="stack-20">
+          <!-- Dual ROC + Calibration Canvas -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="val_roc_title">Örneklem-Dışı (OOF) ROC &amp; Kalibrasyon Eğrileri</h2>
+                <p class="card-sub" data-i18n="val_roc_sub"></p>
+              </div>
+              <div class="pill-tabs" id="validationDiseaseTabs">
+                <button class="pill-tab active" data-disease="CRC" type="button">CRC</button>
+                <button class="pill-tab" data-disease="T2D" type="button">T2D (Çin)</button>
+                <button class="pill-tab" data-disease="Cirrhosis" type="button">Siroz</button>
+                <button class="pill-tab" data-disease="IBD" type="button">IBD (İspanya)</button>
+              </div>
+            </div>
+            <div class="canvas-stage stage-tall">
+              <canvas id="canvasValidation"></canvas>
+            </div>
+          </div>
+
+          <!-- Two Empirical Confounder Audit Cards -->
+          <div class="grid-2" id="confounderAuditGrid"></div>
+
+          <!-- Cross-Cohort Generalization & Top Discriminative Species Summary -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" data-i18n="val_transfer_title">Ülkeler Arası &amp; Bağımsız Kohort Genelleme Testi</h2>
+                <p class="card-sub" data-i18n="val_transfer_body"></p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Hastalık &amp; Kohort</th>
+                    <th>Tekil N (Vaka / Kontrol)</th>
+                    <th>Tür CLR OOF AUC [95% CI]</th>
+                    <th>RefSeq Marker Gen AUC [95% CI]</th>
+                    <th>Brier</th>
+                    <th>Harici / Erken Evre Bulgusu</th>
+                  </tr>
+                </thead>
+                <tbody id="validationSummaryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           VIEW 5: REPRODUCIBLE PIPELINE, PUBMED CITATIONS & DOWNLOADS
+           =================================================================== -->
+      <section id="view-pipeline" class="view-panel">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow" data-i18n="pip_eyebrow">Açık Kod, Tekrarlanabilir Bilim ve Doğrulanmış Literatür</div>
+            <h1 class="page-title" data-i18n="pip_title">Sıfır Sızıntılı Pipeline, PubMed Kaynakçası ve Veri Dışa Aktarımı</h1>
+            <p class="page-lead" data-i18n="pip_lead"></p>
+          </div>
+        </div>
+
+        <div class="stack-20">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:14px;" data-i18n="pip_steps_title">4 Aşamalı Veri Bütünlüğü Protokolü</h2>
+            <div id="pipelineStepsGrid" class="pipeline-steps"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:14px;" data-i18n="pip_downloads_title">Tek Tıkla Bilimsel Veri &amp; Rapor İndir</h2>
+            <div class="download-grid">
+              <div class="download-card">
+                <div>
+                  <h4>data/model_bundle.json</h4>
+                  <p data-i18n="pip_dl_bundle">Eğitilmiş Ağırlıklar, Eğriler ve Örnekler (JSON)</p>
+                </div>
+                <a class="btn btn-sm" href="data/model_bundle.json" download="mikroerken_model_bundle.json" data-i18n="pip_dl_btn">İndir</a>
+              </div>
+              <div class="download-card">
+                <div>
+                  <h4>data/validation_summary.csv</h4>
+                  <p data-i18n="pip_dl_val">Doğrulama &amp; Erken Evre Metrik Tablosu (CSV)</p>
+                </div>
+                <a class="btn btn-sm" href="data/validation_summary.csv" download="mikroerken_validation_summary.csv" data-i18n="pip_dl_btn">İndir</a>
+              </div>
+              <div class="download-card">
+                <div>
+                  <h4>data/top_bacterial_markers.csv</h4>
+                  <p data-i18n="pip_dl_markers">En Anlamlı RefSeq Marker Genleri (CSV)</p>
+                </div>
+                <a class="btn btn-sm" href="data/top_bacterial_markers.csv" download="mikroerken_top_bacterial_markers.csv" data-i18n="pip_dl_btn">İndir</a>
+              </div>
+              <div class="download-card">
+                <div>
+                  <h4>active_sample_report.json</h4>
+                  <p data-i18n="pip_dl_report">Aktif Laboratuvar Örneği Risk Raporu (JSON)</p>
+                </div>
+                <button id="btnDownloadSampleReport" class="btn btn-primary btn-sm" type="button" data-i18n="pip_dl_btn">İndir</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:14px;" data-i18n="pip_refs_title">Canlı Doğrulanmış Literatür Kaynakçası (16 PMID)</h2>
+            <div id="citationsGrid" class="citation-grid"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

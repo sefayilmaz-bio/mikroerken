@@ -1,0 +1,34 @@
+Copyright (c) 2026 Sefa Yılmaz (@sefayilmaz-bio)
+All Rights Reserved / Tüm Hakları Saklıdır.
+
+1. SOFTWARE & INTERFACE LICENSE (ALL RIGHTS RESERVED)
+All original source code, web interface design, JavaScript visualizations,
+Python pipeline scripts, and original documentation in this repository
+("MikroErken") are the exclusive intellectual property of Sefa Yılmaz.
+
+Permission is granted to view this repository on GitHub and to interact with
+the live web application for personal educational inspection only. Without
+prior written permission from the copyright holder, you may NOT:
+  - Copy, reproduce, redistribute, or republish the source code or assets;
+  - Modify, adapt, or create derivative works from this codebase;
+  - Use any part of this codebase for commercial, clinical, or institutional
+    products or services.
+
+(TR) Bu depodaki tüm özgün kaynak kodları, arayüz tasarımı, görselleştirme
+modülleri, eğitim pipeline betikleri ve dokümantasyon Sefa Yılmaz'a aittir.
+GitHub üzerinden yalnızca inceleme ve kişisel öğrenme amacıyla görüntülenebilir.
+Telif hakkı sahibinin yazılı izni olmaksızın kopyalanamaz, çoğaltılamaz,
+dağıtılamaz, değiştirilemez veya ticari amaçla kullanılamaz.
+
+2. THIRD-PARTY SCIENTIFIC DATA & CITATION NOTICE
+The underlying public human gut metagenomics benchmark data used by
+pipeline/train_microbiome_models.py originates from SegataLab/metaml
+(Pasolli et al., PLoS Comput Biol 2016, PMID 27400279) and its cited
+original cohort studies (Zeller 2014, Qin 2012, Karlsson 2013, Qin 2014,
+Nielsen 2014, Qin 2010). Rights to those original published datasets remain
+with their respective authors and publishers.
+
+3. NO CLINICAL OR MEDICAL WARRANTY
+This software is provided "AS IS" strictly for bioinformatics research and
+educational demonstration. It is NOT a clinical diagnostic tool and carries
+no warranty of any kind.
